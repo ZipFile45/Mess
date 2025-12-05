@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: messenger
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: PORT
+        value: 5000
+    plan: free
+
