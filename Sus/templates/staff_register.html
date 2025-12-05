@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Добавить сотрудника</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body class="auth-page">
+    <div class="app auth">
+      <header>
+        <h1>Новый сотрудник</h1>
+        <p>Создайте профиль рабочего персонала</p>
+      </header>
+
+      <form method="post" class="auth-form">
+        <input
+          type="text"
+          name="full_name"
+          placeholder="ФИО сотрудника"
+          required
+        />
+        <input type="email" name="email" placeholder="Почта" required />
+        <input
+          type="text"
+          name="role"
+          placeholder="Роль / должность"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Временный пароль"
+          required
+        />
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        {% if success %}
+        <p class="hint">{{ success }}</p>
+        {% endif %}
+        <button type="submit">Создать</button>
+      </form>
+
+      <p class="auth-actions">
+        <a class="link" href="{{ url_for('index') }}">Вернуться в кабинет</a>
+      </p>
+    </div>
+  </body>
+</html>
+

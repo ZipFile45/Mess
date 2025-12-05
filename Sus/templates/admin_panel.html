@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru" class="has-scroll">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель администратора УК</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body class="admin-page">
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="label">Главный администратор</p>
+          <h1>ООО «УК Благоустройство»</h1>
+          <p>
+            Логин главного профиля:
+            <strong>{{ admin_login }}</strong> · Пароль:
+            <strong>{{ admin_password }}</strong>
+          </p>
+        </div>
+        <a class="ghost-button" href="{{ url_for('index') }}">Вернуться в чат</a>
+      </header>
+
+      {% if error %}
+      <p class="error">{{ error }}</p>
+      {% endif %}
+      {% if success %}
+      <p class="hint">{{ success }}</p>
+      {% endif %}
+
+      <section class="admin-card">
+        <h2>Профиль компании</h2>
+        <form method="post" class="admin-form">
+          <input type="hidden" name="action" value="org" />
+          <label>
+            Название
+            <input
+              type="text"
+              name="org_name"
+              value="{{ org.name }}"
+              required
+            />
+          </label>
+          <label>
+            Логотип (URL)
+            <input type="text" name="org_logo" value="{{ org.logo }}" />
+          </label>
+          <label>
+            Телефон
+            <input type="text" name="org_phone" value="{{ org.phone }}" />
+          </label>
+          <label>
+            Рабочий телефон
+            <input type="text" name="org_work_phone" value="{{ org.work_phone }}" />
+          </label>
+          <label>
+            Почта
+            <input type="email" name="org_email" value="{{ org.email }}" />
+          </label>
+          <label>
+            Адрес
+            <input type="text" name="org_address" value="{{ org.address }}" />
+          </label>
+          <p class="label">Часы работы по дням</p>
+          <div class="schedule-grid">
+            <div class="schedule-grid__header">
+              <span>День</span>
+              <span>С</span>
+              <span>До</span>
+              <span>Обед с</span>
+              <span>Обед до</span>
+            </div>
+            {% for code, label in week_schedule %}
+            {% set day = org.hours_week[code] %}
+            <div class="schedule-grid__row">
+              <span class="schedule-grid__day">{{ label }}</span>
+              <input type="time" name="{{ code }}_work_start" value="{{ day.work_start }}" />
+              <input type="time" name="{{ code }}_work_end" value="{{ day.work_end }}" />
+              <input type="time" name="{{ code }}_break_start" value="{{ day.break_start }}" />
+              <input type="time" name="{{ code }}_break_end" value="{{ day.break_end }}" />
+            </div>
+            {% endfor %}
+          </div>
+          <label>
+            Приветственное сообщение
+            <textarea name="org_greeting" rows="2">{{ org.auto_messages.greeting }}</textarea>
+          </label>
+          <label>
+            Уведомление
+            <textarea name="org_notice" rows="2">{{ org.auto_messages.notice }}</textarea>
+          </label>
+          <label>
+            Расширенная информация
+            <textarea name="org_extra_info" rows="3">{{ org.extra_info }}</textarea>
+          </label>
+          <button type="submit" class="primary-button">Сохранить</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2>Добавить сотрудника</h2>
+        <form method="post" class="admin-form admin-form--grid">
+          <input type="hidden" name="action" value="staff" />
+          <label>
+            Имя сотрудника
+            <input type="text" name="full_name" required />
+          </label>
+          <label>
+            Должность
+            <input type="text" name="position" required />
+          </label>
+          <label>
+            Пароль
+            <input type="text" name="password" required />
+          </label>
+          <button type="submit" class="primary-button">
+            Добавить сотрудника
+          </button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2>Список сотрудников</h2>
+        <div class="staff-list">
+          <div class="staff-list__header">
+            <span>Имя</span>
+            <span>Логин</span>
+            <span>Должность</span>
+            <span>Права</span>
+            <span>Действия</span>
+          </div>
+          {% for member in staff_list %}
+          <div class="staff-list__row">
+            <span>{{ member.full_name }}</span>
+            <span>{{ member.email }}</span>
+            <span>{{ member.role }}</span>
+            <span>
+              {% if member.is_admin %}Администратор{% else %}Сотрудник{% endif %}
+            </span>
+            <span class="staff-actions">
+              {% if not member.is_admin %}
+              <form method="post">
+                <input type="hidden" name="action" value="delete_staff" />
+                <input type="hidden" name="staff_id" value="{{ member.id }}" />
+                <button
+                  type="submit"
+                  class="ghost-button logout-panel"
+                  onclick="return confirm('Удалить аккаунт {{ member.full_name }}?');"
+                >
+                  Удалить
+                </button>
+              </form>
+              {% else %}
+              —
+              {% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход для персонала</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body class="auth-page">
+    <div class="app auth">
+      <header>
+        <h1>Персонал УК</h1>
+        <p>Авторизуйтесь, используя корпоративные данные</p>
+      </header>
+
+      <form method="post" class="auth-form">
+        <input type="text" name="email" placeholder="Логин" required />
+        <input
+          type="password"
+          name="password"
+          placeholder="Пароль"
+          required
+        />
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        <button type="submit">Войти</button>
+      </form>
+
+      <p class="auth-actions">
+        Нужен аккаунт сотрудника? Обратитесь к администратору.
+      </p>
+      <p class="auth-actions">
+        Вернуться к <a class="link" href="{{ url_for('login') }}">входу клиента</a>
+      </p>
+    </div>
+  </body>
+</html>
+

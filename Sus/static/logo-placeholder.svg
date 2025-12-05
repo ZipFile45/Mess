@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder logo">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#grad)" />
+  <path
+    d="M20 36c0-8.836 7.163-16 16-16 3.628 0 6.975 1.205 9.66 3.236L44 28h-6v8h-8v6l-4.764 4.764C22.205 44.975 21 41.628 21 38h-1z"
+    fill="#fff"
+    opacity=".9"
+  />
+</svg>
+
