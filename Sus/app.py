@@ -28,7 +28,8 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "dev"
-socketio = SocketIO(app, cors_allowed_origins="*")
+# Используем threading вместо eventlet для совместимости с Python 3.12+
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
 
 BASE_DIR = Path(__file__).parent
 DB_PATH = BASE_DIR / "chat.db"
