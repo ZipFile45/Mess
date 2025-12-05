@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru" class="has-scroll">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Настройки оператора</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="settings-page">
+    <header class="settings-header">
+      <a class="ghost-button" href="{{ url_for('index') }}">← Назад в чат</a>
+      <div class="settings-user">
+        <div class="avatar avatar--me avatar--xl">
+          {% if avatar_url %}
+          <img src="{{ avatar_url }}" alt="Аватар оператора" />
+          {% else %}
+          {{ avatar_letter }}
+          {% endif %}
+        </div>
+        <div class="settings-user__info">
+          <p class="label">УК оператор</p>
+          <strong>{{ display_name }}</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="settings-card">
+      <h1>Настройки оператора</h1>
+      <form method="post" class="settings-form" enctype="multipart/form-data">
+        <div class="settings-avatar">
+          <div class="avatar avatar--me avatar--xl">
+            {% if avatar_url %}
+            <img src="{{ avatar_url }}" alt="Аватар оператора" />
+            {% else %}
+            {{ avatar_letter }}
+            {% endif %}
+          </div>
+          <div class="settings-avatar__controls">
+            <label class="upload-button">
+              <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp,image/gif" />
+              Загрузить фото
+            </label>
+            <p class="settings-hint">PNG/JPG/WebP или GIF до 2 МБ</p>
+          </div>
+        </div>
+
+        <label>
+          Email
+          <input type="email" value="{{ user.email }}" readonly />
+        </label>
+
+        <label>
+          ФИО
+          <input type="text" name="full_name" value="{{ user.full_name }}" required />
+        </label>
+
+        <label>
+          Должность
+          <input type="text" value="{{ user.role }}" readonly />
+        </label>
+
+        {% if error %}
+        <p class="form-status is-error">{{ error }}</p>
+        {% elif success %}
+        <p class="form-status is-success">{{ success }}</p>
+        {% endif %}
+
+        <div class="settings-actions">
+          <button type="submit" class="primary-button">Сохранить</button>
+          <a class="ghost-button logout-panel" href="{{ url_for('logout') }}">↪ Выйти</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
+
